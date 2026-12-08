@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LA SHOPEACE</title>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<section id="auth" class="auth" hidden>
+  <div class="auth-brand">
+    <span class="brand-mark">LS</span>
+    <div>
+      <h1>LA SHOPEACE</h1>
+      <div class="muted">We shop in peace. Register first, then log in.</div>
+    </div>
+  </div>
+  <div class="tabs">
+    <button id="tab-register" type="button" class="on">Register</button>
+    <button id="tab-login" type="button">Log in</button>
+  </div>
+  <form id="auth-form" class="form">
+    <input id="username" placeholder="Username" autocomplete="username" required>
+    <input id="password" type="password" placeholder="Password (8+ characters)" autocomplete="current-password" required>
+    <button id="auth-submit" class="primary">Create account</button>
+  </form>
+</section>
+
+<div id="app" hidden>
+  <header>
+    <span class="logo">LA SHOPEACE</span>
+    <button data-view="shop">Shop</button>
+    <button data-view="wishlist">Wishlist (<span id="wish-count">0</span>)</button>
+    <button data-view="cart">Cart (<span id="cart-count">0</span>)</button>
+    <button data-view="orders">Orders</button>
+    <button id="logout">Log out</button>
+  </header>
+  <main>
+    <section id="view-shop">
+      <form id="filters" class="filters">
+        <input id="q" class="grow" placeholder="Search title, brand or shop">
+        <select id="category"><option value="">All categories</option></select>
+        <input id="min_price" class="small" type="number" min="0" placeholder="Min VND">
+        <input id="max_price" class="small" type="number" min="0" placeholder="Max VND">
+        <select id="min_rating">
+          <option value="">Any rating</option><option value="3">3+ stars</option>
+          <option value="4">4+ stars</option><option value="4.5">4.5+ stars</option>
+        </select>
+        <select id="shop_type">
+          <option value="">All shop types</option><option value="official">Official</option>
+          <option value="local">Local</option><option value="overseas">Overseas</option>
+          <option value="other">Other</option>
+        </select>
+        <input id="shop" placeholder="Shop name">
+        <select id="sort">
+          <option value="rating">Top rated</option>
+          <option value="price_asc">Price: low to high</option>
+          <option value="price_desc">Price: high to low</option>
+        </select>
+        <button class="primary">Apply</button>
+        <button type="reset">Clear</button>
+      </form>
+      <div id="showcase">
+        <h2>You may like this</h2><div id="recommended" class="strip"></div>
+        <h2>Best sellers</h2><div id="best" class="strip"></div>
+      </div>
+      <h2>All products <span id="total" class="muted"></span></h2>
+      <div id="products" class="grid"></div>
+      <div class="pager">
+        <button id="prev">Previous</button><span id="page-label"></span><button id="next">Next</button>
+      </div>
+    </section>
+
+    <section id="view-wishlist" hidden>
+      <h2>Wishlist</h2>
+      <button class="undo">Undo last action</button>
+      <div id="wishlist" class="grid" style="margin-top:12px"></div>
+    </section>
+
+    <section id="view-cart" hidden>
+      <h2>Cart</h2>
+      <button class="undo">Undo last action</button>
+      <div class="panel" style="margin-top:12px"><div id="cart-lines"></div><div id="cart-totals" class="totals"></div></div>
+      <div class="panel">
+        <h2 style="margin-top:0">Checkout</h2>
+        <form id="checkout" class="form">
+          <textarea id="address" rows="2" placeholder="Delivery address" required minlength="8"></textarea>
+          <select id="payment">
+            <option value="card">Card (simulated)</option>
+            <option value="wallet">E-wallet (simulated)</option>
+            <option value="cod">Cash on delivery</option>
+          </select>
+          <label><input type="checkbox" id="fail"> Simulate a declined payment</label>
+          <button class="primary" id="pay">Place order</button>
+        </form>
+      </div>
+    </section>
+
+    <section id="view-orders" hidden>
+      <h2>My orders</h2>
+      <div id="orders"></div>
+    </section>
+  </main>
+  <dialog id="detail"></dialog>
+</div>
+<script src="/common.js"></script>
+<script src="/app.js"></script>
+</body>
+</html>
